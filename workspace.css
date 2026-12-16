@@ -14,3 +14,37 @@
 
 /* Overview: keep lower summary cards hidden on every screen size. */
 .overview-bottom{display:none!important}
+
+/* One continuous matrix matching the supplied business schedule. */
+.plan-period{white-space:nowrap}
+.plan-panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plan-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.plan-matrix{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;color:#172b49}
+.plan-matrix th,.plan-matrix td{border:1px solid #dfe3e8;padding:12px 15px;text-align:left;line-height:1.65;vertical-align:middle;white-space:normal;overflow-wrap:anywhere}
+.plan-matrix thead th{background:#f5f5f4;color:#172b49;font-weight:700;padding-top:11px;padding-bottom:11px}
+.plan-matrix th:first-child{width:16%}
+.plan-matrix tbody th{font-weight:600;background:#fcfcfd}
+.plan-matrix tbody td{font-weight:400}
+.plan-matrix .plan-current{font-weight:600}
+.plan-matrix td>div+div{margin-top:3px}
+.plan-matrix .plan-warning{font-weight:400;color:#8a651b}
+.plan-matrix tr>*:first-child{border-left:0}
+.plan-matrix tr>*:last-child{border-right:0}
+.plan-matrix thead tr:first-child>*{border-top:0}
+.plan-matrix tbody tr:last-child>*{border-bottom:0}
+@media screen and (min-width:1400px){.plan-matrix th,.plan-matrix td{padding:10px 16px;font-size:13px}}
+@media screen and (max-width:600px){
+ .plan-period{display:inline-block}
+ .plan-scroll{overflow-x:auto}
+ .plan-matrix{min-width:760px;font-size:12px}
+ .plan-matrix th,.plan-matrix td{padding:11px 12px}
+ .plan-matrix th:first-child{width:128px;position:sticky;left:0;z-index:1;background:#fcfcfd;box-shadow:1px 0 #dfe3e8}
+ .plan-matrix thead th:first-child{background:#f5f5f4;z-index:2}
+ .plan-scroll:after{content:'좌우로 밀어서 12월·1월·2월을 확인하세요.';display:block;position:sticky;left:0;padding:10px 12px;color:var(--muted);font-size:11px}
+}
+@media print{
+ .plan-panel,.plan-scroll{overflow:visible;border-radius:0}
+ .plan-matrix{font-size:9px;min-width:0}
+ .plan-matrix th,.plan-matrix td{padding:5px 7px}
+ .plan-panel{break-inside:avoid}
+}
